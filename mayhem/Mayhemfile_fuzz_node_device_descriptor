@@ -1,0 +1,9 @@
+project: savantenvs/oneflow
+target: fuzz_node_device_descriptor
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_node_device_descriptor/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_node_device_descriptor
+    libfuzzer: true
+    timeout: 5

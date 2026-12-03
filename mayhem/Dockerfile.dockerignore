@@ -1,0 +1,10 @@
+# Dockerfile-specific ignore file (BuildKit uses <Dockerfile>.dockerignore in preference to the
+# root .dockerignore). Upstream's root .dockerignore drops **/.git, but the commit image must
+# carry the full repo history, so this file replaces it for mayhem/Dockerfile only.
+/build
+/build-*
+**/__pycache__
+**/*.pyc
+*.o
+*.a
+.DS_Store

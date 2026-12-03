@@ -1,0 +1,28 @@
+job_conf {
+  job_name: "train_step"
+  train_conf { }
+  default_data_type: kFloat
+}
+placement {
+  placement_group {
+    op_set { op_name: "conv1" op_name: "relu1" }
+    parallel_conf { device_tag: "cpu" device_name: "0:0-3" hierarchy { dim: 2 dim: 2 } }
+  }
+  blob_placement_group {
+    lbi { op_name: "conv1" blob_name: "out" }
+    parallel_conf { device_tag: "cpu" device_name: "0:0" }
+  }
+}
+net {
+  op {
+    name: "conv1"
+    user_conf {
+      op_type_name: "conv2d"
+      input { key: "in" value { s: "input/out" } }
+      output { key: "out" value { s: "conv1/out" } }
+      attr { key: "padding_before" value { at_list_int32 { val: 1 val: 1 } } }
+      attr { key: "data_format" value { at_string: "channels_first" } }
+    }
+  }
+}
+module_name2module_conf { key: "m" value { name: "m" ops: "conv1" } }
